@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment: ["ARTIFACT_DIR=artifacts"]
+  dashboard:
+    build: .
+    command: ["streamlit","run","dashboard/app.py","--server.address=0.0.0.0"]
+    ports: ["8501:8501"]
+    depends_on: [api]
+  prometheus:
+    image: prom/prometheus:latest
+    volumes: ["./deployment/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+    depends_on: [api]
