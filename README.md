@@ -66,3 +66,36 @@ pytest -q
 ## Notes
 
 The model is binary because the IMDB dataset has positive/negative labels, not a neutral class. Training metrics must come from your run. IMDB movie reviews are not a substitute for representative customer-review data from another industry. Prediction-share changes are drift signals, not proof; validate with labeled production samples. Add TLS, authentication, rate limiting, durable telemetry, and model versioning before public production deployment.
+## Download Model Artifacts
+
+The trained model files are hosted in the [ReviewSense v1.0.0 GitHub Release](https://github.com/Sagarhub28/ReviewSense/releases/tag/v1.0.0).
+
+Before starting Docker, download these two files from the release assets:
+
+- `sentiment_model.keras`
+- `best_model.keras`
+
+Place both files in the project's `artifacts/` directory, alongside `vocab.json`.
+
+The required artifact directory structure is:
+
+```text
+artifacts/
+├── sentiment_model.keras
+├── best_model.keras
+├── vocab.json
+├── metrics.json
+└── training_history.json
+```
+
+Then start the application from the project root:
+
+```bash
+docker compose up --build
+```
+
+Application endpoints:
+
+- Streamlit dashboard: http://localhost:8501
+- FastAPI documentation: http://localhost:8000/docs
+- Prometheus monitoring: http://localhost:9090
